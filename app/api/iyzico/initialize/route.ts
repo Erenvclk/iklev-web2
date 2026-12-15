@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import Iyzipay from "iyzipay";
 import { initializeCheckout, verifyIyzicoSignature } from "@/lib/iyzico";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { getAppUrl } from "@/lib/appUrl";
 
 export const runtime = "nodejs";
 
@@ -72,8 +73,7 @@ export async function POST(request: Request) {
       return Response.json({ error: "Şehir ve açık adres gereklidir." }, { status: 400 });
     }
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim().replace(/\/$/, "");
-    if (!appUrl) throw new Error("NEXT_PUBLIC_APP_URL ortam değişkeni tanımlı değil.");
+    const appUrl = getAppUrl();
 
     const amount = amountNumber.toFixed(2);
     const id = randomUUID();
