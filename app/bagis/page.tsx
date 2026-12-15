@@ -13,6 +13,7 @@ export const revalidate = 3600;
 export default async function BagisPage() {
   const ayarlar = await getAyarlar();
 
+  const isSandbox = process.env.IYZICO_URI?.includes("sandbox") ?? false;
   const iban = ayarlar?.iban;
   const banka = ayarlar?.banka;
 
@@ -91,7 +92,7 @@ export default async function BagisPage() {
             Online ödeme
           </h2>
 
-          <DonationForm />
+          <DonationForm testMode={isSandbox} />
         </section>
 
       </div>

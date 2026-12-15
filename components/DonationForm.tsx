@@ -5,7 +5,9 @@ import { FormEvent, useState } from "react";
 
 const inputClass = "mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-accent focus:ring-2 focus:ring-accent-ring";
 
-export default function DonationForm() {
+type DonationFormProps = { testMode?: boolean };
+
+export default function DonationForm({ testMode = false }: DonationFormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -32,6 +34,15 @@ export default function DonationForm() {
 
   return (
     <form onSubmit={handleSubmit} className="rounded-lg border border-border p-6 sm:p-8">
+      {testMode && (
+        <div role="note" className="mb-6 rounded-md border border-border bg-surface px-4 py-3 text-sm leading-relaxed text-foreground">
+          <p className="font-semibold">Test ortamı</p>
+          <p className="mt-1 text-muted">
+            Online ödeme şu anda test aşamasındadır; bu formdan gerçek bir çekim yapılmaz.
+            Bağış yapmak için lütfen yandaki havale / EFT bilgilerini kullanın.
+          </p>
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium">Ad<input className={inputClass} name="name" autoComplete="given-name" required maxLength={50} /></label>
         <label className="text-sm font-medium">Soyad<input className={inputClass} name="surname" autoComplete="family-name" required maxLength={50} /></label>
