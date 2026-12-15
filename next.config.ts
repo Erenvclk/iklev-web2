@@ -2,26 +2,41 @@ import type { NextConfig } from "next";
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
-const securityHeaders = [
-  {
-    key: "Content-Security-Policy",
-    value:
-      "default-src 'self'; " +
-      `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}; ` +
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-      "font-src 'self' https://fonts.gstatic.com; " +
-      "img-src 'self' data: https://cdn.sanity.io; " +
-      "connect-src 'self' https://cdn.sanity.io; " +
-      "object-src 'none'; " +
-      "frame-ancestors 'none'; " +
-      "base-uri 'self'; " +
-      "form-action 'self';" +
-      (isDevelopment ? "" : " upgrade-insecure-requests;"),
-  },
+const scriptSrc = `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}; `;
+const commonDirectives =
+  "object-src 'none'; " +
+  "frame-ancestors 'none'; " +
+  "base-uri 'self'; " +
+  "form-action 'self';" +
+  (isDevelopment ? "" : " upgrade-insecure-requests;");
+
+const siteCsp =
+  "default-src 'self'; " +
+  scriptSrc +
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+  "font-src 'self' https://fonts.gstatic.com; " +
+  "img-src 'self' data: https://cdn.sanity.io; " +
+  "connect-src 'self' https://cdn.sanity.io; " +
+  commonDirectives;
+
+// Sanity Studio, proje API'sine (HTTPS + WebSocket) bağlanmak ve kullanıcı
+// avatarlarını göstermek zorunda; bu gevşetme yalnızca /studio için geçerli.
+const studioCsp =
+  "default-src 'self'; " +
+  scriptSrc +
+  "style-src 'self' 'unsafe-inline'; " +
+  "font-src 'self' data:; " +
+  "img-src 'self' data: blob: https:; " +
+  "connect-src 'self' https://api.sanity.io https://*.api.sanity.io wss://*.api.sanity.io https://*.apicdn.sanity.io https://cdn.sanity.io https://sanity-cdn.com; " +
+  "worker-src 'self' blob:; " +
+  commonDirectives;
+
+const baseSecurityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
-  { key: "X-XSS-Protection", value: "1; mode=block" },
+  // Eski XSS Auditor kendisi açık yaratabildiği için modern öneri "0"dır; koruma CSP ile sağlanır.
+  { key: "X-XSS-Protection", value: "0" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
@@ -37,10 +52,11 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "cdn.sanity.io",
+        pathname: "/images/**",
       },
     ],
   },
-  // SRI (Subresource Integrity) ayarını buraya güvenli bir şekilde ekledik
+  // SRI (Subresource Integrity)
   experimental: {
     sri: {
       algorithm: 'sha384',
@@ -49,8 +65,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:path*",
-        headers: securityHeaders,
+        // /studio dışındaki tüm yollar
+        source: "/:path((?!studio(?:/|$)).*)",
+        headers: [{ key: "Content-Security-Policy", value: siteCsp }, ...baseSecurityHeaders],
+      },
+      {
+        source: "/studio/:path*",
+        headers: [{ key: "Content-Security-Policy", value: studioCsp }, ...baseSecurityHeaders],
       },
     ];
   },

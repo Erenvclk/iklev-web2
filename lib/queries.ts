@@ -31,8 +31,10 @@ export async function getHaberler(): Promise<Haber[]> {
 }
 
 export async function getRecentHaberler(count = 3): Promise<Haber[]> {
+  // GROQ slice sınırları parametre kabul etmez; değer sorguya girmeden tamsayıya zorlanır.
+  const safeCount = Number.isInteger(count) && count > 0 ? Math.min(count, 50) : 3;
   return sanityClient.fetch(
-    `*[_type == "haber"] | order(yayinTarihi desc) [0...${count}] { ${haberListeFields} }`
+    `*[_type == "haber"] | order(yayinTarihi desc) [0...${safeCount}] { ${haberListeFields} }`
   );
 }
 

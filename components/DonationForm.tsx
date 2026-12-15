@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 
 const inputClass = "mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-accent focus:ring-2 focus:ring-accent-ring";
@@ -46,7 +47,10 @@ export default function DonationForm() {
       <button type="submit" disabled={loading} className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60">
         {loading ? "iyzico'ya yönlendiriliyor…" : "Güvenli ödemeye geç"}
       </button>
-      <p className="mt-3 text-center text-xs leading-relaxed text-muted">Kart bilgileriniz iyzico&apos;nun güvenli ödeme sayfasında alınır.</p>
+      <p className="mt-3 text-center text-xs leading-relaxed text-muted">
+        Kart bilgileriniz iyzico&apos;nun güvenli ödeme sayfasında alınır. Girdiğiniz bilgiler yalnızca ödeme için iyzico&apos;ya aktarılır;{" "}
+        <Link href="/gizlilik" className="underline underline-offset-2 hover:text-foreground">Gizlilik Politikası</Link>
+      </p>
     </form>
   );
 }

@@ -160,7 +160,7 @@ export default function BurslarPage() {
         <p className="mb-6 max-w-xl text-sm leading-relaxed text-muted">
           Başvuru formlarını vakıftan temin edebilir ya da e-posta ile
           talep edebilirsiniz. Her yıl Eylül ayında başvuru duyurusu
-          haberler bölümünde yayınlanır. Ödemeler her ayın 5'inde banka
+          haberler bölümünde yayınlanır. Ödemeler her ayın 5&apos;inde banka
           hesabınıza yapılır.
         </p>
         <div className="flex flex-wrap gap-4">

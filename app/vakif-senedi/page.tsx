@@ -28,9 +28,9 @@ export default function VakifSenediPage() {
             Madde 2 — Vakfın Adı
           </h2>
           <p>
-            Vakfın Adı: <strong>İzmir Karşıyaka Lisesi Eğitim Vakfı</strong>'dır.
-            Kısaltılmış Adı <strong>(İKLEV)</strong>'dir. Bu senette yer alan
-            "Vakıf" sözcüğü, İzmir Karşıyaka Lisesi Eğitim Vakfı'nı ifade
+            Vakfın Adı: <strong>İzmir Karşıyaka Lisesi Eğitim Vakfı</strong>&apos;dır.
+            Kısaltılmış Adı <strong>(İKLEV)</strong>&apos;dir. Bu senette yer alan
+            &ldquo;Vakıf&rdquo; sözcüğü, İzmir Karşıyaka Lisesi Eğitim Vakfı&apos;nı ifade
             edecektir.
           </p>
         </section>
@@ -41,7 +41,7 @@ export default function VakifSenediPage() {
           </h2>
           <p>
             Tüzel kişiliğe sahip olan Vakfın Merkezi, İzmir İli Karşıyaka
-            ilçesinde olup, adresi 1717 Sokak No. 144/501 (Osmanbey İşhanı)'dır.
+            ilçesinde olup, adresi 1717 Sokak No. 144/501 (Osmanbey İşhanı)&apos;dır.
             Vakıf Yönetim Kurulu kararı ve yetkili makamlardan izin almak
             kaydıyla Yurt içinde şubeler ve temsilcilikler açabilir.
           </p>
@@ -151,7 +151,7 @@ export default function VakifSenediPage() {
                 Vakfın kuruluşundan sonra kaydedilen üyeler ile vakfa üye olmak
                 isteyen, bir defada en az yarım Cumhuriyet Altını karşılığı nakit
                 veya ayni bağışta bulunan ya da bu değerde vakfın gelişmesine
-                maddi ve manevi katkı sağlayan, Karşıyaka Lisesi'nde görev yapan
+                maddi ve manevi katkı sağlayan, Karşıyaka Lisesi&apos;nde görev yapan
                 veya eğitim görmüş olan gerçek kişiler Yönetim Kurulu kararıyla
                 asli üye olurlar.
               </p>
