@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "İzmir Karşıyaka Lisesi Eğitim Vakfı iletişim bilgileri ve iletişim formu.",
 };
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 function toTelHref(phone: string): string {
   const digits = phone.replace(/\s/g, "");

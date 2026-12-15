@@ -6,7 +6,7 @@ export const metadata = {
   description: "İzmir Karşıyaka Lisesi Eğitim Vakfı'nın son haberleri ve duyuruları.",
 };
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export default async function HaberlerPage() {
   const haberler = await getHaberler();

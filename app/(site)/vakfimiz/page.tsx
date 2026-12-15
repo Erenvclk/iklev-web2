@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "İzmir Karşıyaka Lisesi Eğitim Vakfı hakkında bilgi, tarihçe ve yönetim kurulu.",
 };
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 const milestones = [
   { year: "1914", text: "Karşıyaka Lisesi'nin temelleri, Karşıyaka Kız Muallim Mektebi'nin kuruluşuna dayanmaktadır." },

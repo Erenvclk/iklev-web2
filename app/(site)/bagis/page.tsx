@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "İzmir Karşıyaka Lisesi Eğitim Vakfı'na bağış yaparak öğrencilerin geleceğine katkı sağlayın.",
 };
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export default async function BagisPage() {
   const ayarlar = await getAyarlar();
