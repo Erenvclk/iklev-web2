@@ -1,5 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import Iyzipay from "iyzipay";
+// iyzipay, kaynak dosyalarını fs.readdirSync + dinamik require ile yüklüyor; Next.js'in
+// dosya izleyicisi bunları takip edemiyor. Bu statik import, IyzipayResource'un bağımlılıklarının
+// (utils, postman-request ve alt paketleri) Vercel paketine girmesini sağlar.
+// Dinamik yüklenen resources/ ve requests/ klasörleri next.config.ts'te
+// outputFileTracingIncludes ile ekleniyor.
+import "iyzipay/lib/IyzipayResource";
 
 type IyzicoErrorResult = { status: "failure"; errorCode?: string; errorMessage?: string };
 
