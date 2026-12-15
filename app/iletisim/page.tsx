@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getAyarlar } from "@/lib/queries";
+import { safeEmail, safeHttpUrl } from "@/lib/safeUrl";
 
 export const metadata: Metadata = {
   title: "İletişim — İKLEV",
@@ -17,13 +18,12 @@ function toTelHref(phone: string): string {
 export default async function IletisimPage() {
   const ayarlar = await getAyarlar();
 
-  const { adres, telefon1, telefon2, eposta, iban, banka, facebook, twitter, instagram } =
-    ayarlar ?? {};
-
-  const safeEposta =
-    eposta && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta)
-      ? eposta
-      : "info@iklev.org.tr";
+  const { adres, telefon1, telefon2, iban, banka } = ayarlar ?? {};
+  const eposta = safeEmail(ayarlar?.eposta);
+  const facebook = safeHttpUrl(ayarlar?.facebook);
+  const twitter = safeHttpUrl(ayarlar?.twitter);
+  const instagram = safeHttpUrl(ayarlar?.instagram);
+  const safeEposta = eposta ?? "info@iklev.org.tr";
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-16">

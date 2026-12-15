@@ -5,6 +5,8 @@ type ResultPageProps = { searchParams: Promise<{ durum?: string; odeme?: string;
 export default async function DonationResultPage({ searchParams }: ResultPageProps) {
   const { durum, odeme, neden } = await searchParams;
   const successful = durum === "basarili";
+  // URL parametresi kullanıcı tarafından değiştirilebilir; yalnızca sayısal referans gösterilir.
+  const paymentReference = odeme && /^\d{1,32}$/.test(odeme) ? odeme : undefined;
   const failureMessage = neden === "odeme"
     ? "Ödeme banka veya kart tarafından onaylanmadı. Bilgileri kontrol ederek tekrar deneyebilirsiniz."
     : neden === "imza"
@@ -22,7 +24,7 @@ export default async function DonationResultPage({ searchParams }: ResultPagePro
             ? "Ödemeniz iyzico üzerinden başarıyla doğrulandı. Desteğiniz öğrencilerimizin geleceğine katkı sağlayacak."
             : failureMessage}
         </p>
-        {successful && odeme && <p className="mt-4 text-xs text-muted">Ödeme referansı: {odeme}</p>}
+        {successful && paymentReference && <p className="mt-4 text-xs text-muted">Ödeme referansı: {paymentReference}</p>}
         <Link href="/bagis" className="mt-7 inline-flex rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background">Bağış sayfasına dön</Link>
       </div>
     </main>

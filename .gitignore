@@ -43,6 +43,14 @@ next-env.d.ts
 
 iklev-web2.txt
 iklev_anasayfa_mockup_v2.html
+# yerel çalışma notları / raporlar / yamalar — repoya girmemeli
+*.patch
+*.diff
+lh-result*.json
+*.lighthouse.json
+zap-*.html
+zap-*.json
+iklev-web2-security-fixes.md
 
 # Sanity ve Next.js çevre değişkenleri
 .env

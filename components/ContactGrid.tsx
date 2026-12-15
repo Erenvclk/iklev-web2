@@ -1,4 +1,5 @@
 import { getAyarlar } from "@/lib/queries";
+import { safeEmail, safeHttpUrl } from "@/lib/safeUrl";
 
 function toTelHref(phone: string): string {
   const digits = phone.replace(/\s/g, "");
@@ -8,8 +9,11 @@ function toTelHref(phone: string): string {
 export default async function ContactGrid() {
   const ayarlar = await getAyarlar();
 
-  const { adres, telefon1, telefon2, eposta, facebook, twitter, instagram } =
-    ayarlar ?? {};
+  const { adres, telefon1, telefon2 } = ayarlar ?? {};
+  const eposta = safeEmail(ayarlar?.eposta);
+  const facebook = safeHttpUrl(ayarlar?.facebook);
+  const twitter = safeHttpUrl(ayarlar?.twitter);
+  const instagram = safeHttpUrl(ayarlar?.instagram);
 
   return (
     <section

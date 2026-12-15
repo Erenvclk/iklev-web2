@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { retrieveCheckout, verifyIyzicoSignature } from "@/lib/iyzico";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
@@ -11,8 +12,14 @@ function resultUrl(request: Request, params: Record<string, string>) {
 
 export async function POST(request: Request) {
   try {
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+      || request.headers.get("x-real-ip") || "unknown";
+    if (!checkRateLimit(`iyzico-callback:${ip}`, 30, 10 * 60 * 1000).allowed) {
+      return NextResponse.redirect(resultUrl(request, { durum: "hata" }), 303);
+    }
+
     const token = (await request.formData()).get("token");
-    if (typeof token !== "string" || !token) {
+    if (typeof token !== "string" || !/^[A-Za-z0-9-]{1,128}$/.test(token)) {
       return NextResponse.redirect(resultUrl(request, { durum: "hata" }), 303);
     }
 
@@ -41,7 +48,10 @@ export async function POST(request: Request) {
       paymentErrorMessage: result.paymentErrorMessage,
     }));
 
-    // Canlıya geçerken paymentId benzersiz anahtarıyla veritabanına idempotent kayıt yazılmalı.
+    // Bilinçli karar (KVKK / veri minimizasyonu): bağışçı verisi bu sitede saklanmaz.
+    // Kayıtların tek kaynağı iyzico üye işyeri panelidir. İleride makbuz/e-posta gibi
+    // bir ihtiyaç doğarsa, paymentId benzersiz anahtarıyla ayrı ve özel bir veritabanı
+    // eklenmelidir — herkese açık Sanity veri setine kişisel veri yazılmamalıdır.
     return NextResponse.redirect(resultUrl(request, {
       durum: successful ? "basarili" : "basarisiz",
       ...(successful ? { odeme: result.paymentId } : {}),
