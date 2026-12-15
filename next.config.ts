@@ -47,6 +47,11 @@ const baseSecurityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["iyzipay"],
+  // iyzipay dosyalarını dinamik yüklediği için Vercel paketine elle eklenmeli (bkz. lib/iyzico.ts).
+  outputFileTracingIncludes: {
+    "/api/iyzico/initialize": ["./node_modules/iyzipay/lib/**/*.js"],
+    "/api/iyzico/callback": ["./node_modules/iyzipay/lib/**/*.js"],
+  },
   images: {
     remotePatterns: [
       {
