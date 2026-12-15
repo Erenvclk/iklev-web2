@@ -2,8 +2,7 @@ const ayarlar = {
   name: "ayarlar",
   title: "Site Ayarları",
   type: "document",
-  // Singleton — sadece bir belge olacak
-  __experimental_actions: ["update", "publish"],
+  // Singleton: tek belge kuralı sanity/structure.ts ve sanity.config.ts içinde uygulanır.
   fields: [
     {
       name: "adres",

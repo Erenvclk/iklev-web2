@@ -1,4 +1,5 @@
 import { sanityClient } from "@/lib/sanity";
+import { SETTINGS_DOCUMENT_ID, SETTINGS_TYPE } from "@/sanity/structure";
 
 // ─── Haber ───────────────────────────────────────────────────────────────────
 
@@ -92,9 +93,10 @@ export type Ayarlar = {
 
 export async function getAyarlar(): Promise<Ayarlar | null> {
   return sanityClient.fetch(
-    `*[_type == "ayarlar"][0] {
+    `*[_type == $type && _id == $id][0] {
       adres, telefon1, telefon2, eposta, iban, banka,
       facebook, twitter, instagram
-    }`
+    }`,
+    { type: SETTINGS_TYPE, id: SETTINGS_DOCUMENT_ID }
   );
 }
