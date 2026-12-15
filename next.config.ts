@@ -19,15 +19,16 @@ const siteCsp =
   "connect-src 'self' https://cdn.sanity.io; " +
   commonDirectives;
 
-// Sanity Studio, proje API'sine (HTTPS + WebSocket) bağlanmak ve kullanıcı
-// avatarlarını göstermek zorunda; bu gevşetme yalnızca /studio için geçerli.
+// Sanity Studio, proje API'sine (HTTPS + WebSocket) bağlanmak, Sanity CDN'inden
+// bridge betiğini ve arayüz fontlarını yüklemek ve kullanıcı avatarlarını
+// göstermek zorunda; bu gevşetme yalnızca /studio için geçerli.
 const studioCsp =
   "default-src 'self'; " +
-  scriptSrc +
-  "style-src 'self' 'unsafe-inline'; " +
-  "font-src 'self' data:; " +
+  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""} https://core.sanity-cdn.com; ` +
+  "style-src 'self' 'unsafe-inline' https://design-system-static.sanity.io; " +
+  "font-src 'self' data: https://design-system-static.sanity.io; " +
   "img-src 'self' data: blob: https:; " +
-  "connect-src 'self' https://api.sanity.io https://*.api.sanity.io wss://*.api.sanity.io https://*.apicdn.sanity.io https://cdn.sanity.io https://sanity-cdn.com; " +
+  "connect-src 'self' https://api.sanity.io https://*.api.sanity.io wss://*.api.sanity.io https://*.apicdn.sanity.io https://cdn.sanity.io https://sanity-cdn.com https://core.sanity-cdn.com; " +
   "worker-src 'self' blob:; " +
   commonDirectives;
 
