@@ -3,6 +3,7 @@ import Iyzipay from "iyzipay";
 import { initializeCheckout, verifyIyzicoSignature } from "@/lib/iyzico";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { getAppUrl } from "@/lib/appUrl";
+import { getClientIp } from "@/lib/clientIp";
 
 export const runtime = "nodejs";
 
@@ -12,11 +13,6 @@ const text = (value: unknown) => typeof value === "string" ? value.trim() : "";
 const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const MAX_BODY_BYTES = 4096;
-
-function getClientIp(request: Request) {
-  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || request.headers.get("x-real-ip") || "127.0.0.1";
-}
 
 export async function POST(request: Request) {
   try {

@@ -47,6 +47,9 @@ const baseSecurityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Docker imajı için: build yalnızca çalışması gereken dosyaları .next/standalone'a toplar.
+  // Vercel bu ayarı yok sayar, canlı siteyi etkilemez.
+  output: "standalone",
   serverExternalPackages: ["iyzipay"],
   // iyzipay dosyalarını dinamik yüklediği için Vercel paketine elle eklenmeli (bkz. lib/iyzico.ts).
   outputFileTracingIncludes: {

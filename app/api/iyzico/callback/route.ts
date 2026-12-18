@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { retrieveCheckout, verifyIyzicoSignature } from "@/lib/iyzico";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { getClientIp } from "@/lib/clientIp";
 
 export const runtime = "nodejs";
 
@@ -12,8 +13,7 @@ function resultUrl(request: Request, params: Record<string, string>) {
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-      || request.headers.get("x-real-ip") || "unknown";
+    const ip = getClientIp(request);
     if (!checkRateLimit(`iyzico-callback:${ip}`, 30, 10 * 60 * 1000).allowed) {
       return NextResponse.redirect(resultUrl(request, { durum: "hata" }), 303);
     }
