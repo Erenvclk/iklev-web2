@@ -1,0 +1,63 @@
+# İKLEV web sitesi — Docker Compose
+#
+# Kullanım:
+#   docker compose up -d --build   → imajı build et ve arka planda başlat
+#   docker compose logs -f         → logları canlı izle
+#   docker compose down            → durdur ve container'ı sil
+#
+# Gerekenler: proje kökünde .env.local (iyzico anahtarları). Bu dosya imaja
+# girmez; yalnızca container çalışırken ortam değişkeni olarak verilir.
+
+services:
+  web:
+    # "docker build" karşılığı
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # "--build-arg" karşılığı. NEXT_PUBLIC_ değerleri build anında koda gömülür.
+      # Sanity proje ID'si gizli değildir (tarayıcıya giden JavaScript'te zaten görünür);
+      # başka bir proje için: NEXT_PUBLIC_SANITY_PROJECT_ID=xxx docker compose up --build
+      args:
+        NEXT_PUBLIC_SANITY_PROJECT_ID: ${NEXT_PUBLIC_SANITY_PROJECT_ID:-26po2yk9}
+        NEXT_PUBLIC_SANITY_DATASET: ${NEXT_PUBLIC_SANITY_DATASET:-production}
+
+    # "-t iklev-web" karşılığı: oluşan imajın adı
+    image: iklev-web:latest
+    # "--name iklev-web" karşılığı
+    container_name: iklev-web
+
+    # "-p 127.0.0.1:3000:3000" karşılığı → bilgisayar:container
+    # 127.0.0.1: site yalnızca bu bilgisayardan açılabilir. Yazılmazsa aynı Wi-Fi'daki
+    # herkes http://<senin-ip>:3000 ile siteye ve bağış API'sine erişebilir.
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    # "--env-file .env.local" karşılığı → çalışma anında okunan gizli değişkenler
+    env_file:
+      - .env.local
+
+    # "-e APP_URL=..." karşılığı → iyzico'nun ödeme sonrası döneceği adres
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:3000}
+
+    # Container çökerse veya bilgisayar yeniden başlarsa otomatik tekrar aç;
+    # "docker compose stop/down" ile elle durdurulursa açma.
+    restart: unless-stopped
+
+    # Güvenlik sıkılaştırması: container hiçbir Linux yetkisine (capability) ihtiyaç duymaz
+    # ve içindeki süreç sonradan yetki yükseltemez.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    # Docker her 30 saniyede bir siteyi yoklar; cevap gelmezse "unhealthy" olarak işaretler.
+    # (wget, Alpine imajında hazır gelir.)
+    # Ana sayfa yerine favicon yoklanır: ana sayfa dakikada bir Sanity'den tazelendiği için
+    # her yoklama Sanity'nin aylık ücretsiz istek kotasından yer.
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/favicon.ico"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

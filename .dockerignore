@@ -1,0 +1,41 @@
+# Docker build context'ine (imaja kopyalanabilecek dosyalara) girmeyecekler.
+# Kural: imajın içinde yalnızca build için gereken kaynak kod olsun.
+
+# --- Gizli bilgiler: ASLA imaja girmemeli ---
+.env*
+*.pem
+
+# --- Bağımlılıklar ve build çıktıları: container içinde Linux için sıfırdan üretilir ---
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Git ve editör/araç klasörleri ---
+.git
+.gitignore
+.vercel
+.vscode
+.idea
+.claude
+.DS_Store
+npm-debug.log*
+
+# --- Docker dosyalarının kendisi (imajın içinde işe yaramaz) ---
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# --- Dokümanlar ve yerel çalışma notları ---
+*.md
+iklev-web2.txt
+iklev_anasayfa_mockup_v2.html
+*.patch
+*.diff
+lh-result*.json
+*.lighthouse.json
+zap-*.html
+zap-*.json
